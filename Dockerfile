@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install Khmer fonts (Noto, Khmer OS, Suwannaphum) & Poppler
+# 1. Install Khmer fonts (Noto, Khmer OS, Suwannaphum) & Poppler
 RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-noto-core \
     fonts-khmeros \
@@ -19,11 +19,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && fc-cache -fv \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies & Playwright Chromium
+# 2. Install Python dependencies & Playwright Chromium
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium
 
+# 3. Copy project code
 COPY . .
 RUN mkdir -p /app/data
 
