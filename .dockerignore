@@ -1,0 +1,7 @@
+cat << 'EOF' > .gitignore
+.venv/
+.env
+data/
+__pycache__/
+*.pyc
+EOF

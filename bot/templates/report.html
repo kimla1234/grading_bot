@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{ report.report_title }} — {{ report.student_name }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 12mm 14mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Suwannaphum', 'Noto Sans Khmer', 'Khmer OS Siemreap', 'Noto Sans', sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.44;
+      color: #1e293b;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Colors ── */
+    :root {
+      --navy: #0f2d4a;
+      --navy-mid: #164e63;
+      --teal: #0e7490;
+      --green: #047857;
+      --green-bar: #0f9f6e;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bar: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bar: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --slate-bg: #f8fafc;
+      --slate-border: #e2e8f0;
+      --slate-muted: #64748b;
+    }
+
+    sub,
+    sup {
+      font-size: 72%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    sup {
+      top: -0.4em;
+    }
+
+    sub {
+      bottom: -0.22em;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    /* ── Hero Banner ── */
+    .hero {
+      background: linear-gradient(125deg, #0d2b45 0%, #15516f 58%, #0e7c86 100%);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 7px;
+      break-inside: avoid;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: 'Khmer OS Muol Light', 'Noto Sans Khmer', sans-serif;
+      font-size: 14.5pt;
+      line-height: 1.42;
+      font-weight: 400;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .hero-subtitle {
+      font-size: 7.9pt;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 7px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 7.4pt;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .hero-pill strong {
+      color: #ffffff;
+    }
+
+    .hero-score-card {
+      background: #ffffff;
+      color: #0f2d4a;
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 118px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    .hero-score-main {
+      font-size: 17pt;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #0f2d4a;
+    }
+
+    .hero-score-main span {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .hero-score-pct {
+      font-size: 6.9pt;
+      color: #64748b;
+      margin-top: 1px;
+      margin-bottom: 4px;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 7.2pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grade-A,
+    .grade-B {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .grade-C {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .grade-D,
+    .grade-E {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .grade-F {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* ── Rubric Disclaimer Note ── */
+    .note-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 7.1pt;
+      color: #78350f;
+      line-height: 1.38;
+      margin-bottom: 7px;
+      break-inside: avoid;
+    }
+
+    /* ── KPI Row ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 11.8pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1px;
+    }
+
+    .kpi-val.green {
+      color: #047857;
+    }
+
+    .kpi-val.amber {
+      color: #b45309;
+    }
+
+    .kpi-val.red {
+      color: #b91c1c;
+    }
+
+    .kpi-val.navy {
+      color: #0f2d4a;
+    }
+
+    .kpi-label {
+      font-size: 6.5pt;
+      color: #475569;
+      line-height: 1.25;
+    }
+
+    /* ── Section Heading ── */
+    .sec-heading {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #0f2d4a;
+      border-bottom: 1.8px solid #0e7490;
+      padding-bottom: 2.5px;
+      margin-top: 8px;
+      margin-bottom: 5px;
+      break-after: avoid;
+    }
+
+    .sec-heading.first {
+      margin-top: 2px;
+    }
+
+    /* ── Horizontal Bar Chart ── */
+    .chart-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3.5px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      width: 158px;
+      text-align: right;
+      font-size: 7.2pt;
+      color: #1e293b;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .bar-green {
+      background: #0f9f6e;
+    }
+
+    .bar-teal {
+      background: #0e7490;
+    }
+
+    .bar-amber {
+      background: #d97706;
+    }
+
+    .bar-red {
+      background: #dc2626;
+    }
+
+    .bar-score {
+      width: 84px;
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: #0f2d4a;
+      text-align: left;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    /* ── Summary Scorecard Table ── */
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.7pt;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .score-table thead th {
+      background: #0f2d4a;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 3.5px 5px;
+      text-align: left;
+      font-size: 6.8pt;
+    }
+
+    .score-table thead th.center,
+    .score-table tbody td.center {
+      text-align: center;
+    }
+
+    .score-table tbody td {
+      padding: 2.3px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .score-table tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    .score-table tbody tr.subtotal-row {
+      background: #edf5fb !important;
+      font-weight: 700;
+      color: #0f2d4a;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .score-table tbody tr.total-row {
+      background: #0f2d4a !important;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 7.4pt;
+    }
+
+    .score-table tbody tr.total-row td {
+      border-bottom: none;
+      padding: 4.5px 5px;
+    }
+
+    .item-code {
+      font-weight: 700;
+      color: #0f2d4a;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 6.3pt;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .pill-correct {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .pill-minor {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-major {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pill-incomplete {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .subtotal-remark {
+      font-size: 7pt;
+      font-weight: 700;
+    }
+
+    .remark-green {
+      color: #047857;
+    }
+
+    .remark-teal {
+      color: #0e7490;
+    }
+
+    .remark-amber {
+      color: #b45309;
+    }
+
+    .remark-red {
+      color: #b91c1c;
+    }
+
+    /* ── Detailed Feedback Cards ── */
+    .detail-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 11px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .detail-header {
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .detail-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f2d4a;
+    }
+
+    .photo-tag {
+      background: #e2e8f0;
+      color: #475569;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 6.7pt;
+      font-family: 'Noto Sans', monospace;
+    }
+
+    .detail-score-pill {
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 7.7pt;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .score-green {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .score-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .score-red {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .detail-body {
+      padding: 9px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fb-item {
+      flex: 1 1 100%;
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+      border-left-width: 3.5px;
+      font-size: 7.8pt;
+      line-height: 1.5;
+      break-inside: avoid;
+    }
+
+    .fb-item.half {
+      flex: 1 1 calc(50% - 4px);
+      min-width: 240px;
+    }
+
+    .fb-item.correct {
+      background: #f8fffe;
+
+    }
+
+    .fb-item.minor {
+      background: #fffdf5;
+   
+    }
+
+    .fb-item.major,
+    .fb-item.incomplete {
+      background: #fff9f9;
+ 
+    }
+
+    .fb-heading {
+      font-weight: 700;
+      font-size: 8pt;
+      margin-bottom: 4px;
+    }
+
+    .fb-item.correct .fb-heading {
+      color: #065f46;
+    }
+
+    .fb-item.minor .fb-heading {
+      color: #92400e;
+    }
+
+    .fb-item.major .fb-heading,
+    .fb-item.incomplete .fb-heading {
+      color: #991b1b;
+    }
+
+    .fb-list {
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    .fb-list li {
+      margin-bottom: 2px;
+    }
+
+    .inline-callout {
+      margin-top: 5px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 7.4pt;
+      color: #78350f;
+    }
+
+    .solution-box {
+      margin-top: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 7.5pt;
+      color: #064e3b;
+    }
+
+    .solution-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #065f46;
+    }
+
+    .solution-line {
+      margin-bottom: 1.5px;
+    }
+
+    .solution-note {
+      font-style: italic;
+      font-size: 7.1pt;
+      color: #047857;
+      margin-top: 3px;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 7.2pt;
+      border: 1px solid #cbd5e1;
+    }
+
+    .comp-table th {
+      background: #0f2d4a;
+      color: #ffffff;
+      padding: 4px 7px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .comp-table td {
+      padding: 4px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    /* ── Section 4: Diagnostic Grid ── */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .diag-card {
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 7.8pt;
+      line-height: 1.52;
+    }
+
+    .diag-strengths {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      
+    }
+
+    .diag-improve {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+   
+    }
+
+    .diag-title {
+      font-weight: 700;
+      font-size: 8.6pt;
+      margin-bottom: 6px;
+    }
+
+    .diag-strengths .diag-title {
+      color: #065f46;
+    }
+
+    .diag-improve .diag-title {
+      color: #991b1b;
+    }
+
+    .diag-list {
+      padding-left: 14px;
+    }
+
+    .diag-list li {
+      margin-bottom: 4px;
+    }
+
+    .prio-tag {
+      font-weight: 700;
+    }
+
+    .prio-high {
+      color: #b91c1c;
+    }
+
+    .prio-medium {
+      color: #b45309;
+    }
+
+    .prio-low {
+      color: #0e7490;
+    }
+
+    /* ── Section 5: Notation Fixes Table ── */
+    .fixes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5pt;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      break-inside: avoid;
+    }
+
+    .fixes-table th {
+      background: #0f2d4a;
+      color: #ffffff;
+      padding: 5.5px 8px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .fixes-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .fixes-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .fix-correct {
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    /* ── Section 6: Actionable Study Plan ── */
+    .plan-list {
+      margin-bottom: 10px;
+    }
+
+    .plan-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 6px;
+      font-size: 7.8pt;
+      line-height: 1.5;
+      break-inside: avoid;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0f2d4a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8.2pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .encouragement-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 7.9pt;
+      color: #064e3b;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+
+    .encouragement-title {
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 3px;
+    }
+
+    /* ── Signature Block ── */
+    .sig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 18px 24px 6px 24px;
+      break-inside: avoid;
+    }
+
+    .sig-box {
+      border-top: 1px solid #334155;
+      padding-top: 5px;
+      text-align: center;
+      font-size: 7.8pt;
+    }
+
+    .sig-label {
+      font-weight: 700;
+      color: #0f2d4a;
+    }
+
+    .sig-sub {
+      color: #64748b;
+      font-size: 7.3pt;
+    }
+
+    /* ── Section 7: Appendix Gallery ── */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .appendix-intro {
+      font-size: 7.8pt;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .thumb-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .thumb-img-wrap {
+      width: 100%;
+      height: 175px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .thumb-meta {
+      padding: 5px 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .thumb-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .thumb-num {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #0f2d4a;
+      color: #ffffff;
+      font-size: 6.7pt;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .thumb-name {
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: #0f2d4a;
+      font-family: 'Noto Sans', monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .thumb-caption {
+      font-size: 6.8pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .sequence-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 7.8pt;
+      break-inside: avoid;
+    }
+
+    .sequence-title {
+      font-weight: 700;
+      color: #0f2d4a;
+      margin-bottom: 6px;
+      font-size: 8.4pt;
+    }
+
+    .sequence-flow {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-family: 'Noto Sans', monospace;
+      font-weight: 700;
+      font-size: 7.8pt;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .sequence-notes {
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .sequence-notes li {
+      margin-bottom: 2.5px;
+    }
+
+    .presentation-tip {
+      font-size: 7.2pt;
+      color: #64748b;
+      font-style: italic;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER BANNER ═══ -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">{{ report.report_title }}</div>
+      <div class="hero-subtitle">Grading &amp; Constructive Feedback Report — មុខវិជ្ជា៖ {{ report.subject_label }}
+      </div>
+      <div class="hero-pills">
+        <div class="hero-pill">សិស្ស៖ <strong>{{ report.student_name }}</strong></div>
+        <div class="hero-pill">ឯកសារ៖ <strong>{{ page_count }} រូបភាព ({{ report.sections|length }} លំហាត់)</strong>
+        </div>
+        <div class="hero-pill">កាលបរិច្ឆេទ៖ <strong>{{ report.date_khmer }}</strong></div>
+      </div>
+    </div>
+    <div class="hero-score-card">
+      <div class="hero-score-main">{{ fmt1(report.total_earned_score) }} <span>/ {{ fmt0(report.total_max_score)
+          }}</span></div>
+      <div class="hero-score-pct">{{ fmt1(report.total_percentage) }}% នៃពិន្ទុសរុប</div>
+      <div class="grade-pill grade-{{ report.grade_letter }}">និទ្ទេស {{ report.grade_letter }} — {{
+        report.grade_label_khmer }}</div>
+    </div>
+  </div>
+
+  <!-- ═══ RUBRIC NOTE BANNER ═══ -->
+  {% if report.rubric_note %}
+  <div class="note-banner">
+    <strong>សម្គាល់៖</strong> {{ rich(report.rubric_note) }}
+  </div>
+  {% endif %}
+
+  <!-- ═══ KPI SUMMARY CARDS ═══ -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val green">{{ report.kpi_correct }} / {{ report.kpi_total }}</div>
+      <div class="kpi-label">សំណួរត្រូវពេញលេញ (100%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val amber">{{ report.kpi_minor }} / {{ report.kpi_total }}</div>
+      <div class="kpi-label">កំហុសតិចតួច / អក្ខរាវិរុទ្ធ / បង្គត់</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val red">{{ report.kpi_major }} / {{ report.kpi_total }}</div>
+      <div class="kpi-label">ចំណុចខ្វះខាត / កំហុសគោលគំនិតសំខាន់</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val navy">{{ page_count }} ទំព័រ</div>
+      <div class="kpi-label">រូបភាពកិច្ចការបានត្រួតពិនិត្យ</div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 1: PERFORMANCE BAR CHART ═══ -->
+  <div class="sec-heading first">១. ក្រាហ្វិកសង្ខេបលទ្ធផលតាមផ្នែក (Performance by Section)</div>
+  <div class="chart-card">
+    {% for sec in report.sections %}
+    {% set pct = sec.percentage %}
+    {% if pct >= 80 %}
+    {% set bar_cls = 'bar-green' %}
+    {% elif pct >= 70 %}
+    {% set bar_cls = 'bar-teal' %}
+    {% elif pct >= 60 %}
+    {% set bar_cls = 'bar-amber' %}
+    {% else %}
+    {% set bar_cls = 'bar-red' %}
+    {% endif %}
+    <div class="bar-row">
+      <div class="bar-label">{{ rich(sec.short_label) }}</div>
+      <div class="bar-track">
+        <div class="bar-fill {{ bar_cls }}" style="width: {{ [pct, 100]|min }}%;"></div>
+      </div>
+      <div class="bar-score">{{ fmt_neat(sec.earned_score) }}/{{ fmt_neat(sec.max_score) }} ({{ pct }}%)</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ═══ SECTION 2: SUMMARY SCORECARD TABLE ═══ -->
+  <div class="sec-heading">២. តារាងសង្ខេបពិន្ទុលម្អិត (Summary Scorecard)</div>
+  <table class="score-table">
+    <thead>
+      <tr>
+        <th style="width: 60px;">លំហាត់</th>
+        <th style="width: 190px;">ប្រធានបទ / ចំណុចសួរ</th>
+        <th class="center" style="width: 44px;">រូបភាព</th>
+        <th class="center" style="width: 38px;">ពេញ</th>
+        <th class="center" style="width: 38px;">បាន</th>
+        <th class="center" style="width: 78px;">ស្ថានភាព</th>
+        <th>ចំណាំខ្លីៗ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for sec in report.sections %}
+      {% for item in sec.items %}
+      <tr>
+        <td class="item-code">{{ item.item_id }}</td>
+        <td>{{ rich(item.topic) }}</td>
+        <td class="center">{{ item.photo_ref }}</td>
+        <td class="center">{{ fmt_neat(item.max_score) }}</td>
+        <td class="center"><strong>{{ fmt1(item.earned_score) }}</strong></td>
+        <td class="center">
+          <span class="status-pill pill-{{ item.status_kind }}">{{ item.status_label }}</span>
+        </td>
+        <td>{{ rich(item.short_note) }}</td>
+      </tr>
+      {% endfor %}
+      {% if sec.show_subtotal and sec.items|length > 1 %}
+      {% set spct = sec.percentage %}
+      {% if spct >= 80 %}
+      {% set rem_cls = 'remark-green' %}
+      {% elif spct >= 70 %}
+      {% set rem_cls = 'remark-teal' %}
+      {% elif spct >= 60 %}
+      {% set rem_cls = 'remark-amber' %}
+      {% else %}
+      {% set rem_cls = 'remark-red' %}
+      {% endif %}
+      <tr class="subtotal-row">
+        <td colspan="3">{{ rich(sec.subtotal_label) }}</td>
+        <td class="center">{{ fmt_neat(sec.max_score) }}</td>
+        <td class="center">{{ fmt1(sec.earned_score) }}</td>
+        <td class="center">{{ spct }}%</td>
+        <td><span class="subtotal-remark {{ rem_cls }}">{{ sec.remark }}</span></td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+      <tr class="total-row">
+        <td colspan="3">ពិន្ទុសរុបរួម (Total Score)</td>
+        <td class="center">{{ fmt0(report.total_max_score) }}</td>
+        <td class="center">{{ fmt1(report.total_earned_score) }}</td>
+        <td class="center">{{ fmt1(report.total_percentage) }}%</td>
+        <td>និទ្ទេស {{ report.grade_letter }} — {{ report.grade_label_khmer }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══ SECTION 3: DETAILED FEEDBACK & CORRECTIONS ═══ -->
+  {% if report.detailed_feedback %}
+  <div class="page-break"></div>
+  <div class="sec-heading first">៣. ការកែលម្អិត និងមតិយោបល់តាមលំហាត់ (Detailed Feedback &amp; Corrections)</div>
+
+  {% for dsec in report.detailed_feedback %}
+  {% set dpct = (dsec.earned_score / dsec.max_score * 100) if dsec.max_score > 0 else 0 %}
+  {% if dpct >= 80 %}
+  {% set dcls = 'score-green' %}
+  {% elif dpct >= 65 %}
+  {% set dcls = 'score-amber' %}
+  {% else %}
+  {% set dcls = 'score-red' %}
+  {% endif %}
+  <div class="detail-card">
+    <div class="detail-header">
+      <div class="detail-header-left">
+        <div class="detail-title">{{ rich(dsec.heading) }}</div>
+        {% if dsec.photo_refs %}
+        <span class="photo-tag">{{ dsec.photo_refs|join(', ') }}</span>
+        {% endif %}
+      </div>
+      <div class="detail-score-pill {{ dcls }}">{{ fmt1(dsec.earned_score) }} / {{ fmt_neat(dsec.max_score) }}</div>
+    </div>
+    <div class="detail-body">
+      {% for item in dsec.items %}
+      {% set is_half = (not item.full_width) and (not item.model_solution) and (not item.comparison_table) and
+      (dsec.items|length >= 2) and (item.bullets|length <= 4) %} <div
+        class="fb-item {{ item.status_kind }} {% if is_half %}half{% endif %}">
+        <div class="fb-heading">{{ rich(item.heading) }}</div>
+        {% if item.bullets %}
+        <ul class="fb-list">
+          {% for b in item.bullets %}
+          <li>{{ rich(b) }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if item.callout_title or item.callout_text %}
+        <div class="inline-callout">
+          {% if item.callout_title %}<strong>{{ rich(item.callout_title) }}</strong> {% endif %}
+          {{ rich(item.callout_text) }}
+        </div>
+        {% endif %}
+
+        {% if item.comparison_table %}
+        <table class="comp-table">
+          <thead>
+            <tr>
+              {% for h in item.comparison_table.headers %}
+              <th>{{ rich(h) }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in item.comparison_table.rows %}
+            <tr>
+              {% for cell in row %}
+              <td>{{ rich(cell) }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+
+        {% if item.model_solution %}
+        <div class="solution-box">
+          <div class="solution-title">{{ rich(item.model_solution.title) }}</div>
+          {% for line in item.model_solution.lines %}
+          <div class="solution-line">{{ rich(line) }}</div>
+          {% endfor %}
+          {% if item.model_solution.note %}
+          <div class="solution-note">{{ rich(item.model_solution.note) }}</div>
+          {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <!-- ═══ SECTION 4: OVERALL DIAGNOSTIC ═══ -->
+  <div class="page-break"></div>
+  <div class="sec-heading first">៤. សង្ខេបចំណុចខ្លាំង និងចំណុចត្រូវកែលម្អ (Overall Diagnostic)</div>
+  <div class="diag-grid">
+    <div class="diag-card diag-strengths">
+      <div class="diag-title">ចំណុចខ្លាំងរបស់ {{ report.student_name }}</div>
+      <ul class="diag-list">
+        {% for s in report.strengths %}
+        <li>{{ rich(s) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="diag-card diag-improve">
+      <div class="diag-title">ចំណុចអាទិភាពត្រូវកែលម្អ</div>
+      <ul class="diag-list">
+        {% for imp in report.improvements %}
+        <li>
+          <span class="prio-tag prio-{{ imp.priority }}">[{{ imp.priority_label }}]</span>
+          <strong>{{ rich(imp.title) }}៖</strong> {{ rich(imp.detail) }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 5: NOTATION & SPELLING FIXES ═══ -->
+  {% if report.notation_fixes %}
+  <div class="sec-heading">៥. តារាងកំហុសនិមិត្តសញ្ញា និងអក្ខរាវិរុទ្ធ (Quick Notation &amp; Spelling Fixes)</div>
+  <table class="fixes-table">
+    <thead>
+      <tr>
+        <th style="width: 66px;">ទីតាំង</th>
+        <th style="width: 170px;">អ្វីដែលសិស្សបានសរសេរ</th>
+        <th>ទម្រង់ត្រឹមត្រូវ</th>
+        <th style="width: 112px;">ប្រភេទ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fix in report.notation_fixes %}
+      <tr>
+        <td class="item-code">{{ fix.location }}</td>
+        <td>{{ rich(fix.student_wrote) }}</td>
+        <td class="fix-correct">{{ rich(fix.correct_form) }}</td>
+        <td>{{ rich(fix.category) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <!-- ═══ SECTION 6: ACTIONABLE STUDY PLAN ═══ -->
+  {% if report.study_plan %}
+  <div class="sec-heading">៦. ផែនការសិក្សាកែលម្អ {{ report.study_plan|length }} ជំហាន (Actionable Study Plan)</div>
+  <div class="plan-list">
+    {% for step in report.study_plan %}
+    <div class="plan-step">
+      <div class="step-num">{{ loop.index }}</div>
+      <div><strong>{{ rich(step.title) }}៖</strong> {{ rich(step.detail) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ═══ ENCOURAGEMENT BOX ═══ -->
+  {% if report.encouragement_message %}
+  <div class="encouragement-box">
+    <div class="encouragement-title">សារលើកទឹកចិត្តសម្រាប់ {{ report.student_name }}៖</div>
+    <div>{{ rich(report.encouragement_message) }}</div>
+  </div>
+  {% endif %}
+
+  <!-- ═══ SIGNATURE BLOCK ═══ -->
+  <div class="sig-row">
+    <div class="sig-box">
+      <div class="sig-label">ហត្ថលេខាសិស្ស / មាតាបិតា</div>
+      <div class="sig-sub">{{ report.student_name }}</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">{{ report.teacher_name }}</div>
+      <div class="sig-sub">កាលបរិច្ឆេទ៖ {{ report.date_khmer }}</div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 7: APPENDIX IMAGES ═══ -->
+  {% if gallery_items %}
+  <div class="page-break"></div>
+  <div class="sec-heading first">៧. ឧបសម្ព័ន្ធ៖ រូបភាពកិច្ចការសិស្សតាមលំដាប់ត្រឹមត្រូវ ({{ gallery_items|length }}
+    រូបភាព)</div>
+  <div class="appendix-intro">
+    រូបភាពខាងក្រោមត្រូវបានរៀបចំតាមលំដាប់ទំព័រអានពិតប្រាកដ ដើម្បីងាយស្រួលផ្ទៀងផ្ទាត់ជាមួយមតិយោបល់ខាងលើ។
+  </div>
+
+  <div class="gallery-grid">
+    {% for img in gallery_items %}
+    <div class="thumb-card">
+      <div class="thumb-img-wrap">
+        <img src="{{ img.data_uri }}" alt="{{ img.filename }}">
+      </div>
+      <div class="thumb-meta">
+        <div class="thumb-head">
+          <span class="thumb-num">{{ img.order_index }}</span>
+          <span class="thumb-name">{{ img.filename }}</span>
+        </div>
+        <div class="thumb-caption">{{ rich(img.caption) }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="sequence-box">
+    <div class="sequence-title">លំដាប់ទំព័រអានកិច្ចការសិស្ស (Correct Reading Sequence)</div>
+    <div class="sequence-flow">
+      {{ gallery_items|map(attribute='filename')|join(' → ') }}
+    </div>
+    {% if report.reading_order_notes %}
+    <ul class="sequence-notes">
+      {% for note in report.reading_order_notes %}
+      <li><strong>{{ note.range_label }}៖</strong> {{ rich(note.description) }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if report.presentation_tip %}
+    <div class="presentation-tip">ចំណាំ៖ {{ rich(report.presentation_tip) }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</body>
+
+</html>
