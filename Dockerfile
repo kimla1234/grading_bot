@@ -6,12 +6,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# 1. Install system Khmer fonts (Noto, Khmer OS), fontconfig, & Poppler
+# 1. Install system Khmer fonts (Noto, Khmer OS), fontconfig, Poppler, & libatomic1
 RUN apt-get update && apt-get install -y --no-install-recommends \
     fontconfig \
     fonts-noto-core \
     fonts-khmeros \
     poppler-utils \
+    libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 # 2. Copy local Suwannaphum fonts and refresh font cache
