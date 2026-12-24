@@ -6,8 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# 1. Install system Khmer fonts (Noto, Khmer OS) & Poppler
+# 1. Install system Khmer fonts (Noto, Khmer OS), fontconfig, & Poppler
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    fontconfig \
     fonts-noto-core \
     fonts-khmeros \
     poppler-utils \
